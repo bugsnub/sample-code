@@ -1,0 +1,32 @@
+x-app: &defaults
+  stop_signal: SIGINT
+  restart: no
+  privileged: true
+  tty: true
+  pull_policy: missing
+  dns: ["8.8.8.8", "4.4.4.4"]
+  build:
+    context: .
+    dockerfile: Dockerfile
+    network: host
+  networks:
+    - flask
+
+services:
+  flask:
+    <<: *defaults
+    container_name: flask
+    image: flask:v1
+    command: ["python", "api.py"]
+    ports:
+      - target: 5000
+        published: 5000
+        protocol: tcp
+        mode: host
+
+networks:
+  flask:
+    name: flask
+    driver: bridge
+    driver_opts:
+      com.docker.network.enable_ipv6: "false"
