@@ -1,10 +1,14 @@
-FROM python:alpine
+FROM python:3.13-slim
 
 WORKDIR /app
 
+# No build dependencies needed for gunicorn
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
 COPY . .
 
-RUN set -euxfab; \
-  python3 -m pip install -r requirements.txt;
+USER nobody
 
-CMD ["python", "api.py"]
+CMD ["gunicorn", "--config", "gunicorn.conf.py", "api:app"]

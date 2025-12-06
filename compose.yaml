@@ -17,7 +17,7 @@ services:
     <<: *defaults
     container_name: flask
     image: flask:v1
-    command: ["python", "api.py"]
+    command: ["gunicorn", "--config", "gunicorn.conf.py", "api:app"]
     ports:
       - target: 5000
         published: 5000
